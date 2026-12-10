@@ -1,27 +1,10 @@
 [
   {
-    "date": "2026-11-19",
-    "segments": [
-      {
-        "text": "Тренировочный экзамен по алгебре для 7 классов",
-        "href": "/pages/exams/algebra-7-november-2026/"
-      }
-    ]
-  },
-  {
     "date": "2026-11-20",
     "segments": [
       {
         "text": "Добор на курсы, 4–7 класс",
-        "href": "/pages/courses26-27/"
-      }
-    ]
-  },
-  {
-    "date": "2026-11-20",
-    "segments": [
-      {
-        "text": "Олмат для 7–9 классов: «Графы» — открыт набор"
+        "href": "/pages/courses26-27/#course-interest-form"
       }
     ]
   }

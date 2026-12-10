@@ -39,12 +39,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const formSection = document.querySelector("#course-interest-form");
 
   if (formToggle && formSection) {
+    const syncForm = () => {
+      const isOpen = window.location.hash === `#${formSection.id}`;
+      formSection.hidden = !isOpen;
+      formToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) formSection.scrollIntoView({ block: "start" });
+    };
+
+    syncForm();
+
     formToggle.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
 
-      const willOpen = formSection.hidden;
-      formSection.hidden = !willOpen;
-      formToggle.setAttribute("aria-expanded", String(willOpen));
+      const url = new URL(window.location.href);
+      url.hash = formSection.hidden ? formSection.id : "";
+      window.history.pushState(null, "", url);
+      syncForm();
     });
+
+    window.addEventListener("hashchange", syncForm);
+    window.addEventListener("popstate", syncForm);
   }
 });
