@@ -1,10 +1,19 @@
 [
   {
-    "date": "2026-11-20",
+    "date": "2026-12-11",
+    "showDate": false,
     "segments": [
       {
-        "text": "Добор на курсы, 4–7 класс",
-        "href": "/pages/courses26-27/#course-interest-form"
+        "text": "Добор на курсы закрыт."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "showDate": false,
+    "segments": [
+      {
+        "text": "Новостей нет :)"
       }
     ]
   }

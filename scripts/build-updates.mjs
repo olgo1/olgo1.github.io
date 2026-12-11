@@ -55,7 +55,8 @@ function renderEntry(entry) {
 function renderHomeEntry(entry) {
   const [, month, day] = entry.date.split("-").map(Number);
   const dateLabel = `${day} ${shortMonths[month - 1]}`;
-  return `        <article class="news-item">\n          <p><span class="home-news-date">[<time datetime="${entry.date}">${dateLabel}</time>]</span> <span class="home-news-text">${renderContent(entry)}</span></p>\n        </article>`;
+  const dateHtml = entry.showDate === false ? "" : `<span class="home-news-date">[<time datetime="${entry.date}">${dateLabel}</time>]</span> `;
+  return `        <article class="news-item">\n          <p>${dateHtml}<span class="home-news-text">${renderContent(entry)}</span></p>\n        </article>`;
 }
 
 const home = await readFile(homePath, "utf8");
