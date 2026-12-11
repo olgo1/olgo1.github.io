@@ -4,7 +4,8 @@
     "showDate": false,
     "segments": [
       {
-        "text": "Добор на курсы закрыт."
+        "text": "Ещё есть по 1 месту в 4 и 5 классах.",
+        "href": "/pages/courses26-27/#course-interest-form"
       }
     ]
   },
@@ -13,7 +14,7 @@
     "showDate": false,
     "segments": [
       {
-        "text": "Новостей нет :)"
+        "text": "В 6 и 7 классах мест нет."
       }
     ]
   }
