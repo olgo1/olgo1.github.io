@@ -535,5 +535,19 @@
       </section>
     </article>
   </main>
+  <script>
+    (() => {
+      function openLinkedLesson() {
+        const lesson = document.getElementById(window.location.hash.slice(1));
+        if (lesson && lesson.matches("details.program-lesson")) {
+          lesson.open = true;
+          lesson.scrollIntoView({ block: "start" });
+        }
+      }
+
+      window.addEventListener("hashchange", openLinkedLesson);
+      openLinkedLesson();
+    })();
+  </script>
 </body>
 </html>
