@@ -18,7 +18,7 @@ for (const entry of [...entries, ...homeNews]) {
   }
 }
 
-for (const entry of [...entries, ...homeNews]) {
+function validateContent(entry) {
   if (!Array.isArray(entry.segments) || entry.segments.length === 0) throw new Error("An update needs text");
   for (const segment of entry.segments) {
     if (typeof segment.text !== "string") throw new Error("An update segment needs text");
@@ -28,10 +28,18 @@ for (const entry of [...entries, ...homeNews]) {
   }
 }
 
+entries.forEach(validateContent);
 if (homeNews.length > homeLimit) throw new Error(`Home news is limited to ${homeLimit} items`);
 for (const entry of homeNews) {
-  const words = entry.segments.map(segment => segment.text).join("").trim().split(/\s+/);
-  if (words.length > 10) throw new Error("Home news is limited to 10 words per item");
+  validateContent(entry);
+  if (entry.items !== undefined) {
+    if (!Array.isArray(entry.items) || !entry.items.length) throw new Error("Home news needs a non-empty list");
+    entry.items.forEach(validateContent);
+  }
+  const headline = entry.title ?? entry.segments.map(segment => segment.text).join("");
+  if (typeof headline !== "string" || !headline.trim() || headline.trim().split(/\s+/).length > 10) {
+    throw new Error("Home news headlines must have 1–10 words");
+  }
 }
 
 // ISO dates sort newest first; entries with the same date keep their source order.
@@ -56,7 +64,14 @@ function renderHomeEntry(entry) {
   const [, month, day] = entry.date.split("-").map(Number);
   const dateLabel = `${day} ${shortMonths[month - 1]}`;
   const dateHtml = entry.showDate === false ? "" : `<span class="home-news-date">[<time datetime="${entry.date}">${dateLabel}</time>]</span> `;
-  return `        <article class="news-item">\n          <p>${dateHtml}<span class="home-news-text">${renderContent(entry)}</span></p>\n        </article>`;
+  const parts = [];
+  if (entry.title) parts.push(`<h3>${dateHtml}${escapeHtml(entry.title)}</h3>`);
+  if (entry.items) {
+    const items = entry.items.map(item => `            <li>${renderContent(item)}</li>`).join("\n");
+    parts.push(`<ul>\n${items}\n          </ul>`);
+  }
+  parts.push(`<p>${entry.title ? "" : dateHtml}<span class="home-news-text">${renderContent(entry)}</span></p>`);
+  return `        <article class="news-item">\n          ${parts.join("\n          ")}\n        </article>`;
 }
 
 const home = await readFile(homePath, "utf8");
