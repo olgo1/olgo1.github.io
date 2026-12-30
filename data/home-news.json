@@ -4,10 +4,10 @@
     "showDate": false,
     "title": "Идёт добор на курсы",
     "items": [
-      { "segments": [{ "text": "4 класс — 3 места" }] },
-      { "segments": [{ "text": "5 класс — 2 места" }] },
-      { "segments": [{ "text": "6 класс — 2 места" }] },
-      { "segments": [{ "text": "7 класс — нет мест" }] }
+      { "segments": [{ "text": "4 класс – 3 места" }] },
+      { "segments": [{ "text": "5 класс – 2 места" }] },
+      { "segments": [{ "text": "6 класс – 2 места" }] },
+      { "segments": [{ "text": "7 класс – нет мест" }] }
     ],
     "segments": [
       {
