@@ -4,15 +4,10 @@
     "showDate": false,
     "title": "Идёт добор на курсы",
     "items": [
-      {
-        "segments": [
-          { "text": "4 класс — 3 места " },
-          { "text": "Подать заявку", "href": "/pages/courses26-27/#course-interest-form" }
-        ]
-      },
-      { "segments": [{ "text": "5 класс — 2 места" }] },
-      { "segments": [{ "text": "6 класс — 2 места" }] },
-      { "segments": [{ "text": "7 класс — нет мест" }] }
+      { "segments": [{ "text": "4 класс", "href": "/pages/courses26-27/4-class/" }, { "text": " — 3 места" }] },
+      { "segments": [{ "text": "5 класс", "href": "/pages/courses26-27/5-class/" }, { "text": " — 2 места" }] },
+      { "segments": [{ "text": "6 класс", "href": "/pages/courses26-27/6-class/" }, { "text": " — 2 места" }] },
+      { "segments": [{ "text": "7 класс", "href": "/pages/courses26-27/7-class/" }, { "text": " — нет мест" }] }
     ],
     "segments": [
       {
